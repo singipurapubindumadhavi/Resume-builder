@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center align-items-center" style="height: 80vh;">
+
+    <div class="card shadow p-4 text-center" style="width: 400px; border-radius: 12px;">
+        
+        <h2 class="mb-3">Welcome, {{ session['user'] }} 👋</h2>
+
+        <p class="text-muted">Create your professional resume easily</p>
+
+        <div class="mt-3">
+            <a href="/form" class="btn btn-primary w-100 mb-2">Create Resume</a>
+            <a href="/logout" class="btn btn-outline-danger w-100">Logout</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

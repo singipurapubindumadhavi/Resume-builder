@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-center">
+    
+    <div class="card shadow p-4 mt-4" style="width: 600px; border-radius: 12px;">
+        
+        <h2 class="text-center mb-3">Create Resume</h2>
+
+        <form action="/generate" method="POST" enctype="multipart/form-data">
+
+            <input class="form-control mb-3" name="name" placeholder="Full Name" required>
+
+            <input class="form-control mb-3" name="role" placeholder="Job Role" required>
+
+            <input class="form-control mb-3" name="email" placeholder="Email" required>
+
+            <input class="form-control mb-3" name="phone" placeholder="Phone Number">
+
+            <!-- FILE UPLOAD (FIXED + STYLED) -->
+            <label class="mb-1">Upload Photo</label>
+            <input type="file" name="photo" class="form-control mb-3">
+
+            <textarea class="form-control mb-3" name="objective" placeholder="Career Objective"></textarea>
+
+            <h5>Education</h5>
+            <textarea class="form-control mb-3" name="education" placeholder="10th - CBSE - 82%"></textarea>
+
+            <h5>Skills</h5>
+            <textarea class="form-control mb-3" name="skills"></textarea>
+
+            <h5>Experience</h5>
+            <textarea class="form-control mb-3" name="experience"></textarea>
+
+            <h5>Personal Info</h5>
+            <textarea class="form-control mb-3" name="personal"></textarea>
+
+            <button class="btn btn-primary w-100 mt-2">Generate Resume</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

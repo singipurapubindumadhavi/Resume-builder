@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background: #f2f4f7;
+    font-family: Arial;
+}
+
+.resume {
+    width: 800px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.photo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* SECTION TITLE */
+.section-title {
+    background: #e6e6e6;
+    padding: 6px;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* TEXT */
+p {
+    margin: 5px 0;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="resume">
+
+<h2 class="text-center mb-4">RESUME</h2>
+
+<div class="header">
+
+    <div>
+        <h3>{{ data.name }}</h3>
+        <p>{{ data.role }}</p>
+        <p>{{ data.phone }}</p>
+        <p>{{ data.email }}</p>
+    </div>
+
+    {% if data.photo %}
+    <img src="{{ url_for('static', filename='uploads/' + data.photo) }}" class="photo">
+    {% endif %}
+
+</div>
+
+<hr>
+
+<div class="section-title">CAREER OBJECTIVE</div>
+<p>{{ data.objective }}</p>
+
+<div class="section-title">EDUCATION</div>
+<p>{{ data.education }}</p>
+
+<div class="section-title">SKILLS</div>
+<p>{{ data.skills }}</p>
+
+<div class="section-title">WORK EXPERIENCE</div>
+<p>{{ data.get('experience', '') }}</p>
+
+<div class="section-title">PERSONAL INFORMATION</div>
+<p>{{ data.get('personal', '') }}</p>
+
+<div class="section-title">DECLARATION</div>
+<p>I hereby declare that the above information is true.</p>
+
+</div>
+
+</body>
+</html>
